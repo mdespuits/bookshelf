@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+onlyBuiltDependencies:
+  - "@swc/core"
+  - "esbuild"
+  - "libsql"
+supportedArchitectures:
+  os: [current]
+  cpu: [x64, arm64]

@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/lexend";
+@import "@fontsource/courier-prime/700.css";
+
+/* Light-only for now: dark styles apply only under a .dark class, never from the OS setting. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Bookshelf design tokens
+  paper    #F4F6F5  cool grey-green page
+  ink      #1E2933  text
+  cloth    #1D5C53  bookcloth teal: primary actions, navigation
+  stamp    #5B3A9E  library-stamp violet: finished dates
+  marigold #F0B23A  reading right now
+  rule     #D6DDDA  hairlines and input borders
+*/
+
+@theme inline {
+  --font-sans: 'Lexend Variable', system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-stamp: 'Courier Prime', ui-monospace, monospace;
+
+  --color-paper: var(--background);
+  --color-cloth: var(--cloth);
+  --color-cloth-soft: var(--cloth-soft);
+  --color-stamp: var(--stamp);
+  --color-stamp-soft: var(--stamp-soft);
+  --color-marigold: var(--marigold);
+  --color-marigold-soft: var(--marigold-soft);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --cloth: #1d5c53;
+  --cloth-soft: #dbe8e4;
+  --stamp: #5b3a9e;
+  --stamp-soft: #ebe5f5;
+  --marigold: #f0b23a;
+  --marigold-soft: #fbedcc;
+
+  --background: #f4f6f5;
+  --foreground: #1e2933;
+  --card: #ffffff;
+  --card-foreground: #1e2933;
+  --popover: #ffffff;
+  --popover-foreground: #1e2933;
+  --primary: var(--cloth);
+  --primary-foreground: #f4f6f5;
+  --secondary: #e6ecea;
+  --secondary-foreground: #1e2933;
+  --muted: #e6ecea;
+  --muted-foreground: #56636d;
+  --accent: #e3ebe8;
+  --accent-foreground: #1e2933;
+  --destructive: #b3261e;
+  --border: #d6ddda;
+  --input: #c9d2ce;
+  --ring: #1d5c53;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "tnum" 0;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cloth;
+  }
+}
+
+/* The one moment of motion: a date stamp landing when a book is finished. */
+@keyframes stamp-thunk {
+  0% { transform: rotate(var(--stamp-tilt, -4deg)) scale(1.6); opacity: 0; }
+  60% { transform: rotate(var(--stamp-tilt, -4deg)) scale(0.94); opacity: 1; }
+  100% { transform: rotate(var(--stamp-tilt, -4deg)) scale(1); opacity: 1; }
+}
+.stamp-land {
+  animation: stamp-thunk 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp-land { animation: none; }
+}
