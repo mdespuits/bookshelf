@@ -1,5 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nestjs",
-  "buildCommand": "cd ../.. && pnpm turbo build --filter=@bookshelf/api && cd apps/api && node dist/scripts/migrate.js"
+  "buildCommand": "cd ../.. && pnpm turbo build --filter=@bookshelf/api && cd apps/api && node dist/scripts/migrate.js && node dist/scripts/seed.js"
 }

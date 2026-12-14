@@ -34,9 +34,5 @@ Two Vercel projects from this repo:
 Migrations run automatically during every production build of the API
 (`apps/api/src/scripts/migrate.ts`, wired up in `apps/api/vercel.json`). Preview builds skip them.
 
-To create the first admin in Turso, run the seed from your machine:
-
-```bash
-cd apps/api
-TURSO_DATABASE_URL=libsql://... TURSO_AUTH_TOKEN=... SEED_USERNAME=... SEED_PASSWORD=... npx mikro-orm seeder:run
-```
+The first admin is created by the same production build from `SEED_USERNAME` and
+`SEED_PASSWORD` (`apps/api/src/scripts/seed.ts`), only while the database has no users.
