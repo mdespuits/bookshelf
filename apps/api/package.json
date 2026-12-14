@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
     "db:migrate": "mikro-orm migration:up",
     "db:migration:create": "mikro-orm migration:create",
-    "db:seed": "mikro-orm seeder:run"
+    "db:seed": "mikro-orm seeder:run",
+    "db:migrate:deploy": "node dist/scripts/migrate.js"
   },
   "mikro-orm": {
     "configPaths": [

@@ -31,10 +31,12 @@ Two Vercel projects from this repo:
 | API | `apps/api` | NestJS function. Needs `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `JWT_SECRET`. |
 | Web | `apps/web` | Static Vite build. `vercel.json` rewrites `/api/*` to the API project so cookies stay same-origin. |
 
-After setting the Turso variables, run migrations and the seed against Turso from your machine:
+Migrations run automatically during every production build of the API
+(`apps/api/src/scripts/migrate.ts`, wired up in `apps/api/vercel.json`). Preview builds skip them.
+
+To create the first admin in Turso, run the seed from your machine:
 
 ```bash
 cd apps/api
-TURSO_DATABASE_URL=libsql://... TURSO_AUTH_TOKEN=... npx mikro-orm migration:up
 TURSO_DATABASE_URL=libsql://... TURSO_AUTH_TOKEN=... SEED_USERNAME=... SEED_PASSWORD=... npx mikro-orm seeder:run
 ```
